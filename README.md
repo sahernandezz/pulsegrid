@@ -47,9 +47,12 @@ consolidated file is auditable against the code).
 | 7 | Quarkus       | Reactive (Mutiny/Vert.x)  | Native | `quarkus-reactive-native` |
 | 8 | Quarkus       | Imperative (blocking)     | Native | `quarkus-imperative-native` |
 
-⚠️ #4 (WebFlux + native) is the highest build risk (Reactor AOT hints). If it does not
-build after reasonable effort it is documented as a finding and marked
-`"supported": false` — the data is not fabricated. See [docs/architecture/RISKS.md](docs/architecture/RISKS.md).
+⚠️ #4 (WebFlux + native) was the highest-risk build in the matrix and shipped as
+`"supported": false` for a while (native R2DBC writes failed on a reflection/codec gap).
+It is **now fully supported** — custom runtime hints closed the gap and the 2026-07-05
+re-run measures it at 0% errors in both modes. The war story (this plus two more native
+traps: SpEL and kafka-clients `Class.forName` defaults) is documented in
+[docs/architecture/RISKS.md](docs/architecture/RISKS.md).
 
 Each variant is also tested in **two ingestion modes** (`INGEST_MODE`): `http`
 (synchronous) and `queue` (asynchronous via Kafka) → **16 profiles**.
@@ -140,28 +143,37 @@ time-to-first-request, warm-up curve, idle/under-load RSS, CPU, image size, and
 
 ## What the measurements show — and when to choose each
 
-**Measured** (Apple M3, 2 CPU / 1 GB, durable Postgres, Generational ZGC on the JVM, ~150 VUs
-near the saturation knee). Full analysis + the tuning experiments:
+**Measured** (2026-07-05 full re-run · Apple M3, 2 CPU / 1 GB, durable Postgres, 150 VUs
+near the saturation knee, 3 runs per profile, **all 16 profiles supported, 0% errors**).
+Full analysis + the tuning experiments:
 [docs/architecture/FINDINGS.md](docs/architecture/FINDINGS.md).
 
-- **Quarkus reactive (Mutiny) wins peak throughput** — ~12.7k req/s http, ~22.7k queue, top
-  efficiency. Clear #1 in both modes.
-- **Virtual Threads are competitive, not slow.** With ZGC + adequate load, `spring-vt-jvm`
-  reaches ~8.5k req/s http (above Spring WebFlux) and ~11.4k queue. The first pass made VT look
-  slow — that was a measurement artifact (40 VUs + G1), not a VT limitation. Pinning is moot on
-  Java 25 ([JEP 491](https://openjdk.org/jeps/491)); VT's limiter is the connection pool / DB.
-- **Native trades peak throughput for footprint + efficiency.** Cold start ~0.3–0.5 s, idle RSS
-  60–130 MB, images 61–85 MB, best req/s·MB — but lower peak throughput than a warm JVM, partly
-  GraalVM CE's single-threaded **Serial GC**. `spring-vt-native` is the weak spot (VT + Serial
-  GC = a ~1 s p99.9 tail).
+- **Quarkus reactive (Mutiny) wins peak throughput** — ~10.6k req/s http, ~22.5k queue, top
+  efficiency (its native build hits 81 req/s·MB). Clear #1 in both modes.
+- **Virtual Threads are competitive, not slow.** `spring-vt-jvm` lands ~10.3k req/s http —
+  statistically tied with Spring WebFlux — and a clear ~19.3k on queue. Earlier passes that
+  made VT look slow were a measurement artifact (low VUs + G1), not a VT limitation. Pinning
+  is moot on Java 25 ([JEP 491](https://openjdk.org/jeps/491)); VT's limiter is the
+  connection pool / DB.
+- **At the saturation knee, the DB is the great equalizer.** All eight http profiles compress
+  into an ~8.3–10.6k band — Postgres, not the framework, sets the ceiling. The differences
+  that persist are footprint, tails and resilience, not raw req/s.
+- **Native trades a little peak for footprint + efficiency.** Cold start ~0.3 s (vs 1.0–2.2 s
+  JVM), idle RSS 112–142 MB (vs 182–298 MB), images 61–98 MB, and the cleanest tail of the
+  matrix (`quarkus-reactive-native` p99.9 ≈ 38 ms while saturated JVMs sit near ~200 ms).
 - **Generational ZGC is a free win** on the JVM: cut p99.9 tails 3–10× and lifted reactive
-  throughput +28% vs G1. Now the default.
+  throughput +28% vs G1 in the controlled experiments. Now the default.
 - **Under overload, reactive degrades gracefully; VT collapses.** Reactive applies backpressure
   (bounded latency, 0% errors, stable RSS up to ~3× capacity); VT has none → unbounded threads →
   OOM. This resilience gap is reactive's strongest argument; VT needs explicit admission control.
 - **http vs queue** is a trade-off, not a race — measured and ranked **separately**, never pooled.
-- **`spring-webflux-native`** builds and boots, but R2DBC *inserts* fail on native (writes 500,
-  reads work) → kept **unsupported**. An honest finding, not hidden.
+- **`spring-webflux-native` went from unsupported to measured.** Native R2DBC writes needed
+  custom scalar codec hints, queue mode needed kafka-clients reflection metadata, and a SpEL
+  gate had to become programmatic — three real GraalVM traps, all documented in
+  [RISKS.md](docs/architecture/RISKS.md). Payoff: ~8.3k http / ~12.8k queue, and in the
+  scaling sweep it **survives the 1 CPU / 512 MB floor where its own JVM twin stops
+  serving** (WebFlux JVM boots there but ingestion fails, ~88% errors under memory
+  pressure — recorded honestly per envelope).
 
 **When to choose each:** peak throughput on long-lived services → **Quarkus reactive + ZGC (JVM)**.
 Edge / serverless / scale-to-zero → **Quarkus native** (fast start, tiny footprint). Readable code
@@ -170,9 +182,10 @@ for overload). Every number stays auditable against the code that produced it.
 
 ## Status
 
-🚧 Under construction. See `consolidated-results.json` — it currently contains
-**illustrative sample data** (`"sample": true`); the frontend renders it with a warning
-banner. It is replaced by real measurements when the runner is run.
+✅ **Real measurements, full matrix.** `consolidated-results.json` and both scaling
+sweeps were re-measured end-to-end on 2026-07-05 with **all 16 profiles supported**
+(`"sample": false`) — including the Spring native profiles that earlier runs had to mark
+unsupported. Live showcase: [pulsegrid.web.app](https://pulsegrid.web.app).
 
 ## Author
 

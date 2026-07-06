@@ -1,0 +1,199 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/sergio/IdeaProjects/pulsegrid/runner/k6/ingest.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 150 max VUs, 1m30s max duration (incl. graceful stop):
+              * steady: 150 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 150/150 VUs, 7498 complete and 0 interrupted iterations
+steady   [   2% ] 150 VUs  0m01.0s/1m0s
+
+running (0m02.0s), 150/150 VUs, 15182 complete and 0 interrupted iterations
+steady   [   3% ] 150 VUs  0m02.0s/1m0s
+
+running (0m03.0s), 150/150 VUs, 24716 complete and 0 interrupted iterations
+steady   [   5% ] 150 VUs  0m03.0s/1m0s
+
+running (0m04.0s), 150/150 VUs, 34132 complete and 0 interrupted iterations
+steady   [   7% ] 150 VUs  0m04.0s/1m0s
+
+running (0m05.0s), 150/150 VUs, 43596 complete and 0 interrupted iterations
+steady   [   8% ] 150 VUs  0m05.0s/1m0s
+
+running (0m06.0s), 150/150 VUs, 52246 complete and 0 interrupted iterations
+steady   [  10% ] 150 VUs  0m06.0s/1m0s
+
+running (0m07.0s), 150/150 VUs, 61472 complete and 0 interrupted iterations
+steady   [  12% ] 150 VUs  0m07.0s/1m0s
+
+running (0m08.0s), 150/150 VUs, 70598 complete and 0 interrupted iterations
+steady   [  13% ] 150 VUs  0m08.0s/1m0s
+
+running (0m09.0s), 150/150 VUs, 79653 complete and 0 interrupted iterations
+steady   [  15% ] 150 VUs  0m09.0s/1m0s
+
+running (0m10.0s), 150/150 VUs, 89231 complete and 0 interrupted iterations
+steady   [  17% ] 150 VUs  0m10.0s/1m0s
+
+running (0m11.0s), 150/150 VUs, 98457 complete and 0 interrupted iterations
+steady   [  18% ] 150 VUs  0m11.0s/1m0s
+
+running (0m12.0s), 150/150 VUs, 108017 complete and 0 interrupted iterations
+steady   [  20% ] 150 VUs  0m12.0s/1m0s
+
+running (0m13.0s), 150/150 VUs, 117246 complete and 0 interrupted iterations
+steady   [  22% ] 150 VUs  0m13.0s/1m0s
+
+running (0m14.0s), 150/150 VUs, 126302 complete and 0 interrupted iterations
+steady   [  23% ] 150 VUs  0m14.0s/1m0s
+
+running (0m15.0s), 150/150 VUs, 135786 complete and 0 interrupted iterations
+steady   [  25% ] 150 VUs  0m15.0s/1m0s
+
+running (0m16.0s), 150/150 VUs, 145622 complete and 0 interrupted iterations
+steady   [  27% ] 150 VUs  0m16.0s/1m0s
+
+running (0m17.0s), 150/150 VUs, 154431 complete and 0 interrupted iterations
+steady   [  28% ] 150 VUs  0m17.0s/1m0s
+
+running (0m18.0s), 150/150 VUs, 163905 complete and 0 interrupted iterations
+steady   [  30% ] 150 VUs  0m18.0s/1m0s
+
+running (0m19.0s), 150/150 VUs, 173624 complete and 0 interrupted iterations
+steady   [  32% ] 150 VUs  0m19.0s/1m0s
+
+running (0m20.0s), 150/150 VUs, 183214 complete and 0 interrupted iterations
+steady   [  33% ] 150 VUs  0m20.0s/1m0s
+
+running (0m21.0s), 150/150 VUs, 192852 complete and 0 interrupted iterations
+steady   [  35% ] 150 VUs  0m21.0s/1m0s
+
+running (0m22.0s), 150/150 VUs, 201889 complete and 0 interrupted iterations
+steady   [  37% ] 150 VUs  0m22.0s/1m0s
+
+running (0m23.0s), 150/150 VUs, 211220 complete and 0 interrupted iterations
+steady   [  38% ] 150 VUs  0m23.0s/1m0s
+
+running (0m24.0s), 150/150 VUs, 220226 complete and 0 interrupted iterations
+steady   [  40% ] 150 VUs  0m24.0s/1m0s
+
+running (0m25.0s), 150/150 VUs, 229203 complete and 0 interrupted iterations
+steady   [  42% ] 150 VUs  0m25.0s/1m0s
+
+running (0m26.0s), 150/150 VUs, 238254 complete and 0 interrupted iterations
+steady   [  43% ] 150 VUs  0m26.0s/1m0s
+
+running (0m27.0s), 150/150 VUs, 247832 complete and 0 interrupted iterations
+steady   [  45% ] 150 VUs  0m27.0s/1m0s
+
+running (0m28.0s), 150/150 VUs, 257653 complete and 0 interrupted iterations
+steady   [  47% ] 150 VUs  0m28.0s/1m0s
+
+running (0m29.0s), 150/150 VUs, 267321 complete and 0 interrupted iterations
+steady   [  48% ] 150 VUs  0m29.0s/1m0s
+
+running (0m30.0s), 150/150 VUs, 276768 complete and 0 interrupted iterations
+steady   [  50% ] 150 VUs  0m30.0s/1m0s
+
+running (0m31.0s), 150/150 VUs, 285821 complete and 0 interrupted iterations
+steady   [  52% ] 150 VUs  0m31.0s/1m0s
+
+running (0m32.0s), 150/150 VUs, 295108 complete and 0 interrupted iterations
+steady   [  53% ] 150 VUs  0m32.0s/1m0s
+
+running (0m33.0s), 150/150 VUs, 303619 complete and 0 interrupted iterations
+steady   [  55% ] 150 VUs  0m33.0s/1m0s
+
+running (0m34.0s), 150/150 VUs, 313104 complete and 0 interrupted iterations
+steady   [  57% ] 150 VUs  0m34.0s/1m0s
+
+running (0m35.0s), 150/150 VUs, 323104 complete and 0 interrupted iterations
+steady   [  58% ] 150 VUs  0m35.0s/1m0s
+
+running (0m36.0s), 150/150 VUs, 332964 complete and 0 interrupted iterations
+steady   [  60% ] 150 VUs  0m36.0s/1m0s
+
+running (0m37.0s), 150/150 VUs, 342115 complete and 0 interrupted iterations
+steady   [  62% ] 150 VUs  0m37.0s/1m0s
+
+running (0m38.0s), 150/150 VUs, 351234 complete and 0 interrupted iterations
+steady   [  63% ] 150 VUs  0m38.0s/1m0s
+
+running (0m39.0s), 150/150 VUs, 360567 complete and 0 interrupted iterations
+steady   [  65% ] 150 VUs  0m39.0s/1m0s
+
+running (0m40.0s), 150/150 VUs, 369925 complete and 0 interrupted iterations
+steady   [  67% ] 150 VUs  0m40.0s/1m0s
+
+running (0m41.0s), 150/150 VUs, 378980 complete and 0 interrupted iterations
+steady   [  68% ] 150 VUs  0m41.0s/1m0s
+
+running (0m42.0s), 150/150 VUs, 388315 complete and 0 interrupted iterations
+steady   [  70% ] 150 VUs  0m42.0s/1m0s
+
+running (0m43.0s), 150/150 VUs, 398295 complete and 0 interrupted iterations
+steady   [  72% ] 150 VUs  0m43.0s/1m0s
+
+running (0m44.0s), 150/150 VUs, 407375 complete and 0 interrupted iterations
+steady   [  73% ] 150 VUs  0m44.0s/1m0s
+
+running (0m45.0s), 150/150 VUs, 416107 complete and 0 interrupted iterations
+steady   [  75% ] 150 VUs  0m45.0s/1m0s
+
+running (0m46.0s), 150/150 VUs, 425914 complete and 0 interrupted iterations
+steady   [  77% ] 150 VUs  0m46.0s/1m0s
+
+running (0m47.0s), 150/150 VUs, 435275 complete and 0 interrupted iterations
+steady   [  78% ] 150 VUs  0m47.0s/1m0s
+
+running (0m48.0s), 150/150 VUs, 444393 complete and 0 interrupted iterations
+steady   [  80% ] 150 VUs  0m48.0s/1m0s
+
+running (0m49.0s), 150/150 VUs, 453737 complete and 0 interrupted iterations
+steady   [  82% ] 150 VUs  0m49.0s/1m0s
+
+running (0m50.0s), 150/150 VUs, 463031 complete and 0 interrupted iterations
+steady   [  83% ] 150 VUs  0m50.0s/1m0s
+
+running (0m51.0s), 150/150 VUs, 472677 complete and 0 interrupted iterations
+steady   [  85% ] 150 VUs  0m51.0s/1m0s
+
+running (0m52.0s), 150/150 VUs, 481771 complete and 0 interrupted iterations
+steady   [  87% ] 150 VUs  0m52.0s/1m0s
+
+running (0m53.0s), 150/150 VUs, 491236 complete and 0 interrupted iterations
+steady   [  88% ] 150 VUs  0m53.0s/1m0s
+
+running (0m54.0s), 150/150 VUs, 499960 complete and 0 interrupted iterations
+steady   [  90% ] 150 VUs  0m54.0s/1m0s
+
+running (0m55.0s), 150/150 VUs, 508992 complete and 0 interrupted iterations
+steady   [  92% ] 150 VUs  0m55.0s/1m0s
+
+running (0m56.0s), 150/150 VUs, 517834 complete and 0 interrupted iterations
+steady   [  93% ] 150 VUs  0m56.0s/1m0s
+
+running (0m57.0s), 150/150 VUs, 526860 complete and 0 interrupted iterations
+steady   [  95% ] 150 VUs  0m57.0s/1m0s
+
+running (0m58.0s), 150/150 VUs, 536074 complete and 0 interrupted iterations
+steady   [  97% ] 150 VUs  0m58.0s/1m0s
+
+running (0m59.0s), 150/150 VUs, 544769 complete and 0 interrupted iterations
+steady   [  98% ] 150 VUs  0m59.0s/1m0s
+
+running (1m00.0s), 150/150 VUs, 553201 complete and 0 interrupted iterations
+steady   [ 100% ] 150 VUs  1m00.0s/1m0s
+PulseGrid k6 [http] vus=150 rps=9221 p99=52.1ms err=0.00%
+
+running (1m00.0s), 000/150 VUs, 553409 complete and 0 interrupted iterations
+steady ✓ [ 100% ] 150 VUs  1m0s

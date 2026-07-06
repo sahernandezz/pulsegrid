@@ -120,7 +120,7 @@ const DICT = {
     'scaling.leadsThrough4.suffix': ' leads through 4 CPU',
     'scaling.tightMid': ' leads tight → ',
     'scaling.roomyTail': ' leads roomy',
-    'scaling.nativeExcluded': 'native excluded — R2DBC native unsupported',
+    'scaling.nativeExcluded': 'pair incomplete at an envelope — see the table below',
     'scaling.bestWorst': '{metric} · best → worst',
     'scaling.tableVariant': 'variant',
     'smetric.throughputRps': 'Throughput',
@@ -128,11 +128,11 @@ const DICT = {
     'smetric.idleRssMb': 'Idle RSS',
     'scaling.narr.1': 'Same workload, three resource envelopes. ',
     'scaling.narr.native': 'Native',
-    'scaling.narr.2': ' starts ahead in the tight box (least memory, no JIT warmup) — up to ',
-    'scaling.narr.mult': '2.1×',
-    'scaling.narr.3': ' for imperative at 1 CPU / 512 MB. The ',
+    'scaling.narr.2': ' owns the tight box (least memory, no JIT warmup) — up to ',
+    'scaling.narr.mult': '2.5×',
+    'scaling.narr.3': ' for imperative at 1 CPU / 512 MB, and WebFlux native survives the 512 MB floor where its own JVM twin fails ingestion. The ',
     'scaling.narr.jvm': 'JVM',
-    'scaling.narr.4': ' scales harder as cores arrive (JIT pays off) and crosses over; by ',
+    'scaling.narr.4': ' climbs harder as cores arrive (JIT pays off) — reactive JVM overtakes its native twin; by ',
     'scaling.narr.converge': '4 CPU / 2 GB everything converges near the DB-bound ceiling',
     'scaling.narr.5': ' — the extra cores buy little because Postgres, not the app, is the limit. http ingestion only.',
 
@@ -285,7 +285,7 @@ const DICT = {
     'scaling.leadsThrough4.suffix': ' lidera hasta 4 CPU',
     'scaling.tightMid': ' lidera ajustado → ',
     'scaling.roomyTail': ' lidera holgado',
-    'scaling.nativeExcluded': 'native excluido — R2DBC native no soportado',
+    'scaling.nativeExcluded': 'par incompleto en un envelope — ver la tabla abajo',
     'scaling.bestWorst': '{metric} · mejor → peor',
     'scaling.tableVariant': 'variante',
     'smetric.throughputRps': 'Rendimiento',
@@ -293,11 +293,12 @@ const DICT = {
     'smetric.idleRssMb': 'RSS inactivo',
     'scaling.narr.1': 'Mismo workload, tres envelopes de recursos. ',
     'scaling.narr.native': 'Native',
-    'scaling.narr.2': ' arranca por delante en la caja ajustada (menos memoria, sin warmup de JIT) — hasta ',
-    'scaling.narr.mult': '2.1×',
-    'scaling.narr.3': ' para imperative en 1 CPU / 512 MB. La ',
+    'scaling.narr.2': ' domina la caja ajustada (menos memoria, sin warmup de JIT) — hasta ',
+    'scaling.narr.mult': '2.5×',
+    'scaling.narr.3':
+      ' para imperative en 1 CPU / 512 MB, y WebFlux native sobrevive el piso de 512 MB donde su propio gemelo JVM falla la ingesta. La ',
     'scaling.narr.jvm': 'JVM',
-    'scaling.narr.4': ' escala más fuerte conforme llegan núcleos (el JIT rinde) y lo cruza; para ',
+    'scaling.narr.4': ' escala más fuerte conforme llegan núcleos (el JIT rinde) — la JVM reactiva alcanza a su gemelo native; para ',
     'scaling.narr.converge': '4 CPU / 2 GB todo converge cerca del techo por BD',
     'scaling.narr.5':
       ' — los núcleos extra aportan poco porque el límite es Postgres, no la app. Solo ingesta http.',
@@ -358,16 +359,26 @@ const DICT = {
     'meta.Blocking': 'Bloqueante',
     'meta.Reactive (Mutiny)': 'Reactivo (Mutiny)',
 
-    // variant notes (prose authored in English in the data file; Spanish here)
+    // variant notes (prose authored in English in the data file; Spanish here).
+    // Since the 2026-07-05 re-run all 16 profiles are supported, so the per-variant
+    // note translations were removed; only generic runner-note patterns remain.
     'note.envelopeUnsupported': 'No soportado en este envelope.',
-    'note.spring-vt-native.queue':
-      'El modo queue en native ya está soportado en el código. Los beans de queue eran @ConditionalOnProperty, que Spring AOT congela en build time — la imagen native compilada para http los podaba. Ahora siempre están presentes y son lazy, y el @KafkaListener del consumer solo auto-arranca cuando ingest-mode=queue (SpEL, resuelto en runtime), así que un único binario sirve ambos modos como Quarkus. Verificado en JVM; este flag sigue en false hasta re-medir en un host con GraalVM (sin throughput fabricado). Ver docs/architecture/RISKS.md (R1b).',
-    'note.spring-webflux-native.http':
-      'Compila y arranca (health 200). Los INSERT de R2DBC fallaban antes en la imagen native (~95% de error; las lecturas que pasaban no ligan parámetros). Causa raíz: un hueco de reflexión/codec en el path de bind/encode escalar de r2dbc-postgresql. Fix aplicado: R2dbcNativeHints registra reflexión para los tipos JDK ligados y las clases codec del driver. Verificado en JVM; este flag sigue en false hasta re-correr el benchmark native (sin throughput fabricado). Ver docs/architecture/RISKS.md (R1).',
-    'note.spring-webflux-native.queue':
-      'Compila y arranca (health 200). Los INSERT de R2DBC fallaban antes en la imagen native (~95% de error; las lecturas que pasaban no ligan parámetros). Causa raíz: un hueco de reflexión/codec en el path de bind/encode escalar de r2dbc-postgresql. Fix aplicado: R2dbcNativeHints registra reflexión para los tipos JDK ligados y las clases codec del driver. Verificado en JVM; este flag sigue en false hasta re-correr el benchmark native (sin throughput fabricado). Ver docs/architecture/RISKS.md (R1).',
   },
 };
+
+// Runner-generated note patterns → Spanish equivalents (percentage preserved).
+// Matched in localizedNote() so sweep/failure notes render localized without a
+// per-variant dictionary entry.
+const NOTE_PATTERNS_ES = [
+  {
+    re: /^Starts \(health 200\) but ingestion fails \(~(\d+)% errors\) — not functionally supported\.$/,
+    es: (m) => `Arranca (health 200) pero la ingesta falla (~${m[1]}% de errores) — no soportado funcionalmente.`,
+  },
+  {
+    re: /^Build failed:/,
+    es: () => 'La compilación de la imagen falló — ver notas del runner.',
+  },
+];
 
 function interpolate(str, vars) {
   if (!vars) return str;
@@ -434,17 +445,24 @@ export function I18nProvider({ children }) {
   const tMeta = (label) => (label == null ? label : tn(`meta.${label}`, label));
 
   // Localize a variant's "notes" prose. English is sourced from the data file
-  // (single source of truth); Spanish comes from the dictionary keyed by id+mode,
-  // falling back to the raw note (and a translated generic for envelope drops).
+  // (single source of truth); Spanish comes from a dictionary entry keyed by
+  // id+mode when one exists, then from runner-note patterns, then falls back raw.
   const localizedNote = (variant) => {
     if (!variant) return '';
     const table = DICT[lang] || {};
     const key = `note.${variant.id}.${variant.ingestMode}`;
     if (table[key]) return table[key];
-    if (variant.notes === 'Not supported at this envelope.' && table['note.envelopeUnsupported']) {
+    const note = variant.notes || '';
+    if (note === 'Not supported at this envelope.' && table['note.envelopeUnsupported']) {
       return table['note.envelopeUnsupported'];
     }
-    return variant.notes || '';
+    if (lang === 'es' && note) {
+      for (const p of NOTE_PATTERNS_ES) {
+        const m = note.match(p.re);
+        if (m) return p.es(m);
+      }
+    }
+    return note;
   };
 
   return (

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-06-03T19:59:22.331442Z",
+  "generatedAt": "2026-07-06T00:40:47.658159Z",
   "sample": false,
   "environment": {
     "cpu": "Apple M3",
     "cores": 8,
     "ramGb": 17.2,
-    "os": "macOS 26.5",
+    "os": "macOS 26.5.1",
     "java": "openjdk version 25.0.3 2026-04-21 LTS",
     "graalvm": "",
     "springBoot": "4.0.0",
@@ -28,53 +28,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 8553.9,
-          "stddev": 0.0,
+          "median": 10275.1,
+          "stddev": 18.86,
           "runs": [
-            8553.9
+            10265.0,
+            10309.1,
+            10275.1
           ]
         },
         "latencyMs": {
-          "p50": 13.9,
-          "p95": 36.27,
-          "p99": 94.15,
-          "p999": 258.8
+          "p50": 12.65,
+          "p95": 26.88,
+          "p99": 49.95,
+          "p999": 192.47
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 1981.77,
-          "stddev": 0.0,
+          "median": 2125.93,
+          "stddev": 62.95,
           "runs": [
-            1981.77
+            2134.24,
+            2125.93,
+            1996.75
           ]
         },
         "timeToFirstReqMs": {
-          "median": 2190.37
+          "median": 2338.15
         },
         "warmupToStableMs": {
-          "median": 1203.48
+          "median": 1285.7
         },
         "idleRssMb": {
-          "median": 329.88,
-          "stddev": 0.0,
+          "median": 250.4,
+          "stddev": 6.93,
           "runs": [
-            329.88
+            242.12,
+            259.1,
+            250.4
           ]
         },
         "underLoadRssMb": {
-          "median": 564.3
+          "median": 670.4
         },
         "underLoadCpuPct": {
-          "median": 179.9
+          "median": 177.6
         },
         "imageSizeMb": {
           "value": 165.4
         },
         "efficiency": {
-          "rpsPerMb": 15.16,
-          "rpsPerCpuPct": 47.55
+          "rpsPerMb": 15.33,
+          "rpsPerCpuPct": 57.86
         }
       }
     },
@@ -89,53 +95,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 11445.8,
-          "stddev": 0.0,
+          "median": 19336.6,
+          "stddev": 638.67,
           "runs": [
-            11445.8
+            18546.5,
+            19336.6,
+            20110.9
           ]
         },
         "latencyMs": {
-          "p50": 6.97,
-          "p95": 29.92,
-          "p99": 158.1,
-          "p999": 467.42
+          "p50": 3.59,
+          "p95": 12.85,
+          "p99": 137.68,
+          "p999": 256.84
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 2143.87,
-          "stddev": 0.0,
+          "median": 2074.08,
+          "stddev": 31.78,
           "runs": [
-            2143.87
+            2012.75,
+            2074.08,
+            2084.92
           ]
         },
         "timeToFirstReqMs": {
-          "median": 2544.33
+          "median": 2411.54
         },
         "warmupToStableMs": {
-          "median": 1027.92
+          "median": 1050.05
         },
         "idleRssMb": {
-          "median": 269.69,
-          "stddev": 0.0,
+          "median": 278.82,
+          "stddev": 15.76,
           "runs": [
-            269.69
+            285.21,
+            278.82,
+            249.04
           ]
         },
         "underLoadRssMb": {
-          "median": 465.8
+          "median": 1038.9
         },
         "underLoadCpuPct": {
-          "median": 182.4
+          "median": 172.6
         },
         "imageSizeMb": {
           "value": 165.4
         },
         "efficiency": {
-          "rpsPerMb": 24.57,
-          "rpsPerCpuPct": 62.75
+          "rpsPerMb": 18.61,
+          "rpsPerCpuPct": 112.03
         }
       }
     },
@@ -147,56 +159,62 @@
       "packaging": "native",
       "ingestMode": "http",
       "supported": true,
-      "notes": "Re-measured at 2 CPU / 1 GB after the native response-serialization fix (@RegisterForReflection / @RegisterReflectionForBinding). Earlier native http/queue numbers were the HTTP-500 rate, masked by a 99% error threshold.",
+      "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 7081.6,
-          "stddev": 0.0,
+          "median": 9221.4,
+          "stddev": 277.64,
           "runs": [
-            7081.6
+            9547.6,
+            9221.4,
+            8867.7
           ]
         },
         "latencyMs": {
-          "p50": 17.64,
-          "p95": 44.11,
-          "p99": 70.04,
-          "p999": 235.06
+          "p50": 13.65,
+          "p95": 32.39,
+          "p99": 52.07,
+          "p999": 230.02
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 392.86,
-          "stddev": 0.0,
+          "median": 345.7,
+          "stddev": 26.78,
           "runs": [
-            392.86
+            386.33,
+            345.7,
+            321.42
           ]
         },
         "timeToFirstReqMs": {
-          "median": 474.15
+          "median": 411.62
         },
         "warmupToStableMs": {
-          "median": 548.51
+          "median": 516.45
         },
         "idleRssMb": {
-          "median": 113.04,
-          "stddev": 0.0,
+          "median": 112.2,
+          "stddev": 39.56,
           "runs": [
-            113.04
+            112.2,
+            195.04,
+            110.1
           ]
         },
         "underLoadRssMb": {
-          "median": 223.8
+          "median": 290.2
         },
         "underLoadCpuPct": {
-          "median": 180.8
+          "median": 182.6
         },
         "imageSizeMb": {
-          "value": 84.9
+          "value": 85.0
         },
         "efficiency": {
-          "rpsPerMb": 31.64,
-          "rpsPerCpuPct": 39.17
+          "rpsPerMb": 31.78,
+          "rpsPerCpuPct": 50.5
         }
       }
     },
@@ -207,9 +225,65 @@
       "paradigm": "virtual-threads",
       "packaging": "native",
       "ingestMode": "queue",
-      "supported": false,
-      "notes": "Native queue is now supported in code. The queue beans were @ConditionalOnProperty, which Spring AOT freezes at build time — the http-built native image pruned them. They are now always present and lazy, and the consumer's @KafkaListener auto-starts only when ingest-mode=queue (SpEL, resolved at runtime), so one binary serves both modes like Quarkus. JVM-verified; this flag stays false until re-measured on a GraalVM host (no fabricated throughput). See docs/architecture/RISKS.md (R1b).",
-      "metrics": null
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 15222.9,
+          "stddev": 1100.02,
+          "runs": [
+            13910.1,
+            16604.3,
+            15222.9
+          ]
+        },
+        "latencyMs": {
+          "p50": 6.87,
+          "p95": 13.93,
+          "p99": 118.24,
+          "p999": 345.27
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 289.38,
+          "stddev": 25.57,
+          "runs": [
+            340.03,
+            282.78,
+            289.38
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 349.94
+        },
+        "warmupToStableMs": {
+          "median": 290.42
+        },
+        "idleRssMb": {
+          "median": 173.02,
+          "stddev": 26.22,
+          "runs": [
+            125.83,
+            173.02,
+            187.17
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 322.2
+        },
+        "underLoadCpuPct": {
+          "median": 183.6
+        },
+        "imageSizeMb": {
+          "value": 85.0
+        },
+        "efficiency": {
+          "rpsPerMb": 47.25,
+          "rpsPerCpuPct": 82.91
+        }
+      }
     },
     {
       "id": "spring-webflux-jvm",
@@ -222,53 +296,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 6820.2,
-          "stddev": 0.0,
+          "median": 10344.9,
+          "stddev": 345.03,
           "runs": [
-            6820.2
+            11070.6,
+            10332.6,
+            10344.9
           ]
         },
         "latencyMs": {
-          "p50": 17.94,
-          "p95": 44.56,
-          "p99": 72.6,
-          "p999": 215.3
+          "p50": 11.96,
+          "p95": 29.17,
+          "p99": 50.67,
+          "p999": 212.07
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 2179.6,
-          "stddev": 0.0,
+          "median": 2130.26,
+          "stddev": 38.25,
           "runs": [
-            2179.6
+            2130.26,
+            2052.43,
+            2136.51
           ]
         },
         "timeToFirstReqMs": {
-          "median": 2485.26
+          "median": 2427.88
         },
         "warmupToStableMs": {
-          "median": 1659.17
+          "median": 1664.61
         },
         "idleRssMb": {
-          "median": 305.76,
-          "stddev": 0.0,
+          "median": 250.71,
+          "stddev": 5.71,
           "runs": [
-            305.76
+            242.01,
+            255.85,
+            250.71
           ]
         },
         "underLoadRssMb": {
-          "median": 982.4
+          "median": 1013.8
         },
         "underLoadCpuPct": {
-          "median": 178.2
+          "median": 176.9
         },
         "imageSizeMb": {
-          "value": 188.8
+          "value": 188.7
         },
         "efficiency": {
-          "rpsPerMb": 6.94,
-          "rpsPerCpuPct": 38.27
+          "rpsPerMb": 10.2,
+          "rpsPerCpuPct": 58.48
         }
       }
     },
@@ -283,53 +363,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 12519.5,
-          "stddev": 0.0,
+          "median": 14038.3,
+          "stddev": 832.36,
           "runs": [
-            12519.5
+            13460.6,
+            14038.3,
+            15442.8
           ]
         },
         "latencyMs": {
-          "p50": 8.38,
-          "p95": 23.58,
-          "p99": 45.63,
-          "p999": 217.71
+          "p50": 7.09,
+          "p95": 19.07,
+          "p99": 129.19,
+          "p999": 215.81
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 2464.38,
-          "stddev": 0.0,
+          "median": 2540.02,
+          "stddev": 232.81,
           "runs": [
-            2464.38
+            2430.99,
+            2970.26,
+            2540.02
           ]
         },
         "timeToFirstReqMs": {
-          "median": 2666.91
+          "median": 2755.16
         },
         "warmupToStableMs": {
-          "median": 1236.18
+          "median": 1315.18
         },
         "idleRssMb": {
-          "median": 242.22,
-          "stddev": 0.0,
+          "median": 262.67,
+          "stddev": 5.88,
           "runs": [
-            242.22
+            266.55,
+            262.67,
+            252.6
           ]
         },
         "underLoadRssMb": {
-          "median": 576.0
+          "median": 1047.4
         },
         "underLoadCpuPct": {
-          "median": 171.9
+          "median": 158.9
         },
         "imageSizeMb": {
-          "value": 188.8
+          "value": 188.7
         },
         "efficiency": {
-          "rpsPerMb": 21.74,
-          "rpsPerCpuPct": 72.83
+          "rpsPerMb": 13.4,
+          "rpsPerCpuPct": 88.35
         }
       }
     },
@@ -340,9 +426,65 @@
       "paradigm": "webflux",
       "packaging": "native",
       "ingestMode": "http",
-      "supported": false,
-      "notes": "Builds and starts (health 200). R2DBC INSERTs previously failed on the native image (~95% error; the passing reads bind no parameters). Root cause: a reflection/codec gap in the r2dbc-postgresql scalar bind/encode path. Fix applied: R2dbcNativeHints registers reflection for the bound JDK types and the driver codec classes. JVM-verified; this flag stays false until the native benchmark is re-run (no fabricated throughput). See docs/architecture/RISKS.md (R1).",
-      "metrics": null
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 8259.7,
+          "stddev": 773.73,
+          "runs": [
+            8999.3,
+            8259.7,
+            7118.3
+          ]
+        },
+        "latencyMs": {
+          "p50": 15.73,
+          "p95": 33.91,
+          "p99": 46.86,
+          "p999": 220.25
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 327.04,
+          "stddev": 124.05,
+          "runs": [
+            589.66,
+            327.04,
+            325.98
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 417.47
+        },
+        "warmupToStableMs": {
+          "median": 534.02
+        },
+        "idleRssMb": {
+          "median": 121.63,
+          "stddev": 32.68,
+          "runs": [
+            104.19,
+            180.56,
+            121.63
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 405.2
+        },
+        "underLoadCpuPct": {
+          "median": 177.3
+        },
+        "imageSizeMb": {
+          "value": 98.1
+        },
+        "efficiency": {
+          "rpsPerMb": 20.38,
+          "rpsPerCpuPct": 46.59
+        }
+      }
     },
     {
       "id": "spring-webflux-native",
@@ -351,9 +493,65 @@
       "paradigm": "webflux",
       "packaging": "native",
       "ingestMode": "queue",
-      "supported": false,
-      "notes": "Builds and starts (health 200). R2DBC INSERTs previously failed on the native image (~95% error; the passing reads bind no parameters). Root cause: a reflection/codec gap in the r2dbc-postgresql scalar bind/encode path. Fix applied: R2dbcNativeHints registers reflection for the bound JDK types and the driver codec classes. JVM-verified; this flag stays false until the native benchmark is re-run (no fabricated throughput). See docs/architecture/RISKS.md (R1).",
-      "metrics": null
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 12843.5,
+          "stddev": 660.29,
+          "runs": [
+            12843.5,
+            13196.1,
+            11652.8
+          ]
+        },
+        "latencyMs": {
+          "p50": 9.48,
+          "p95": 18.88,
+          "p99": 33.18,
+          "p999": 214.62
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 342.31,
+          "stddev": 21.01,
+          "runs": [
+            378.34,
+            328.49,
+            342.31
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 428.52
+        },
+        "warmupToStableMs": {
+          "median": 848.84
+        },
+        "idleRssMb": {
+          "median": 180.15,
+          "stddev": 36.6,
+          "runs": [
+            105.49,
+            180.15,
+            185.81
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 438.0
+        },
+        "underLoadCpuPct": {
+          "median": 171.3
+        },
+        "imageSizeMb": {
+          "value": 98.1
+        },
+        "efficiency": {
+          "rpsPerMb": 29.32,
+          "rpsPerCpuPct": 74.98
+        }
+      }
     },
     {
       "id": "quarkus-reactive-jvm",
@@ -366,53 +564,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 12668.7,
-          "stddev": 0.0,
+          "median": 10617.2,
+          "stddev": 309.16,
           "runs": [
-            12668.7
+            10299.3,
+            11053.5,
+            10617.2
           ]
         },
         "latencyMs": {
-          "p50": 10.64,
-          "p95": 19.03,
-          "p99": 26.95,
-          "p999": 118.34
+          "p50": 12.86,
+          "p95": 21.65,
+          "p99": 28.61,
+          "p999": 212.6
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 989.5,
-          "stddev": 0.0,
+          "median": 1016.27,
+          "stddev": 148.46,
           "runs": [
-            989.5
+            1319.38,
+            993.82,
+            1016.27
           ]
         },
         "timeToFirstReqMs": {
-          "median": 1183.41
+          "median": 1268.21
         },
         "warmupToStableMs": {
-          "median": 1181.3
+          "median": 1235.16
         },
         "idleRssMb": {
-          "median": 176.16,
-          "stddev": 0.0,
+          "median": 184.65,
+          "stddev": 7.13,
           "runs": [
-            176.16
+            170.08,
+            185.7,
+            184.65
           ]
         },
         "underLoadRssMb": {
-          "median": 210.3
+          "median": 221.9
         },
         "underLoadCpuPct": {
-          "median": 157.3
+          "median": 127.7
         },
         "imageSizeMb": {
-          "value": 150.8
+          "value": 150.7
         },
         "efficiency": {
-          "rpsPerMb": 60.24,
-          "rpsPerCpuPct": 80.54
+          "rpsPerMb": 47.85,
+          "rpsPerCpuPct": 83.14
         }
       }
     },
@@ -427,175 +631,59 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 22670.2,
-          "stddev": 0.0,
+          "median": 22496.0,
+          "stddev": 581.71,
           "runs": [
-            22670.2
+            21441.8,
+            22799.1,
+            22496.0
           ]
         },
         "latencyMs": {
-          "p50": 3.34,
-          "p95": 11.99,
-          "p99": 201.15,
-          "p999": 210.17
+          "p50": 3.65,
+          "p95": 11.26,
+          "p99": 201.9,
+          "p999": 210.0
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 1249.35,
-          "stddev": 0.0,
+          "median": 1241.94,
+          "stddev": 35.83,
           "runs": [
-            1249.35
+            1247.66,
+            1168.95,
+            1241.94
           ]
         },
         "timeToFirstReqMs": {
-          "median": 1385.5
+          "median": 1356.55
         },
         "warmupToStableMs": {
-          "median": 1007.29
+          "median": 969.5
         },
         "idleRssMb": {
-          "median": 199.23,
-          "stddev": 0.0,
+          "median": 213.28,
+          "stddev": 13.13,
           "runs": [
-            199.23
+            238.55,
+            208.67,
+            213.28
           ]
         },
         "underLoadRssMb": {
-          "median": 255.3
+          "median": 258.9
         },
         "underLoadCpuPct": {
-          "median": 159.3
+          "median": 142.8
         },
         "imageSizeMb": {
-          "value": 150.8
+          "value": 150.7
         },
         "efficiency": {
-          "rpsPerMb": 88.8,
-          "rpsPerCpuPct": 142.31
-        }
-      }
-    },
-    {
-      "id": "quarkus-reactive-native",
-      "label": "Quarkus · Reactive (Mutiny) · Native",
-      "stack": "quarkus",
-      "paradigm": "reactive",
-      "packaging": "native",
-      "ingestMode": "http",
-      "supported": true,
-      "notes": "Re-measured at 2 CPU / 1 GB after the native response-serialization fix (@RegisterForReflection / @RegisterReflectionForBinding). Earlier native http/queue numbers were the HTTP-500 rate, masked by a 99% error threshold.",
-      "metrics": {
-        "throughputRps": {
-          "median": 8468.8,
-          "stddev": 0.0,
-          "runs": [
-            8468.8
-          ]
-        },
-        "latencyMs": {
-          "p50": 16.0,
-          "p95": 28.87,
-          "p99": 41.15,
-          "p999": 211.45
-        },
-        "errorRatePct": {
-          "median": 0
-        },
-        "startupMs": {
-          "median": 525.92,
-          "stddev": 0.0,
-          "runs": [
-            525.92
-          ]
-        },
-        "timeToFirstReqMs": {
-          "median": 611.47
-        },
-        "warmupToStableMs": {
-          "median": 663.39
-        },
-        "idleRssMb": {
-          "median": 140.82,
-          "stddev": 0.0,
-          "runs": [
-            140.82
-          ]
-        },
-        "underLoadRssMb": {
-          "median": 136.7
-        },
-        "underLoadCpuPct": {
-          "median": 162.4
-        },
-        "imageSizeMb": {
-          "value": 60.6
-        },
-        "efficiency": {
-          "rpsPerMb": 61.95,
-          "rpsPerCpuPct": 52.15
-        }
-      }
-    },
-    {
-      "id": "quarkus-reactive-native",
-      "label": "Quarkus · Reactive (Mutiny) · Native",
-      "stack": "quarkus",
-      "paradigm": "reactive",
-      "packaging": "native",
-      "ingestMode": "queue",
-      "supported": true,
-      "notes": "Re-measured at 2 CPU / 1 GB after the native response-serialization fix (@RegisterForReflection / @RegisterReflectionForBinding). Earlier native http/queue numbers were the HTTP-500 rate, masked by a 99% error threshold.",
-      "metrics": {
-        "throughputRps": {
-          "median": 15977.2,
-          "stddev": 0.0,
-          "runs": [
-            15977.2
-          ]
-        },
-        "latencyMs": {
-          "p50": 7.11,
-          "p95": 16.22,
-          "p99": 25.98,
-          "p999": 214.1
-        },
-        "errorRatePct": {
-          "median": 0
-        },
-        "startupMs": {
-          "median": 372.4,
-          "stddev": 0.0,
-          "runs": [
-            372.4
-          ]
-        },
-        "timeToFirstReqMs": {
-          "median": 456.21
-        },
-        "warmupToStableMs": {
-          "median": 669.45
-        },
-        "idleRssMb": {
-          "median": 62.52,
-          "stddev": 0.0,
-          "runs": [
-            62.52
-          ]
-        },
-        "underLoadRssMb": {
-          "median": 85.0
-        },
-        "underLoadCpuPct": {
-          "median": 171.9
-        },
-        "imageSizeMb": {
-          "value": 60.6
-        },
-        "efficiency": {
-          "rpsPerMb": 187.97,
-          "rpsPerCpuPct": 92.94
+          "rpsPerMb": 86.89,
+          "rpsPerCpuPct": 157.54
         }
       }
     },
@@ -610,236 +698,394 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 8166.1,
-          "stddev": 0.0,
+          "median": 9262.5,
+          "stddev": 226.02,
           "runs": [
-            8166.1
+            9675.3,
+            9149.4,
+            9262.5
           ]
         },
         "latencyMs": {
-          "p50": 15.53,
-          "p95": 38.57,
+          "p50": 12.84,
+          "p95": 36.54,
+          "p99": 60.42,
+          "p999": 220.5
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 1388.76,
+          "stddev": 80.56,
+          "runs": [
+            1543.38,
+            1359.88,
+            1388.76
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 1561.04
+        },
+        "warmupToStableMs": {
+          "median": 1733.52
+        },
+        "idleRssMb": {
+          "median": 286.47,
+          "stddev": 7.19,
+          "runs": [
+            285.0,
+            300.94,
+            286.47
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 424.1
+        },
+        "underLoadCpuPct": {
+          "median": 175.8
+        },
+        "imageSizeMb": {
+          "value": 170.0
+        },
+        "efficiency": {
+          "rpsPerMb": 21.84,
+          "rpsPerCpuPct": 52.69
+        }
+      }
+    },
+    {
+      "id": "quarkus-imperative-jvm",
+      "label": "Quarkus · Imperative (blocking) · JVM",
+      "stack": "quarkus",
+      "paradigm": "imperative",
+      "packaging": "jvm",
+      "ingestMode": "queue",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 18531.9,
+          "stddev": 1988.55,
+          "runs": [
+            14399.1,
+            18531.9,
+            18698.1
+          ]
+        },
+        "latencyMs": {
+          "p50": 4.55,
+          "p95": 18.1,
+          "p99": 44.93,
+          "p999": 216.25
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 1625.23,
+          "stddev": 53.2,
+          "runs": [
+            1648.52,
+            1525.83,
+            1625.23
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 1752.77
+        },
+        "warmupToStableMs": {
+          "median": 1009.2
+        },
+        "idleRssMb": {
+          "median": 301.89,
+          "stddev": 22.5,
+          "runs": [
+            341.0,
+            287.83,
+            301.89
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 473.3
+        },
+        "underLoadCpuPct": {
+          "median": 176.8
+        },
+        "imageSizeMb": {
+          "value": 170.0
+        },
+        "efficiency": {
+          "rpsPerMb": 39.15,
+          "rpsPerCpuPct": 104.82
+        }
+      }
+    },
+    {
+      "id": "quarkus-reactive-native",
+      "label": "Quarkus · Reactive (Mutiny) · Native",
+      "stack": "quarkus",
+      "paradigm": "reactive",
+      "packaging": "native",
+      "ingestMode": "http",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 9480.0,
+          "stddev": 181.54,
+          "runs": [
+            9691.6,
+            9480.0,
+            9247.1
+          ]
+        },
+        "latencyMs": {
+          "p50": 15.04,
+          "p95": 24.19,
+          "p99": 30.08,
+          "p999": 38.29
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 283.49,
+          "stddev": 76.64,
+          "runs": [
+            441.07,
+            273.92,
+            283.49
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 362.97
+        },
+        "warmupToStableMs": {
+          "median": 540.51
+        },
+        "idleRssMb": {
+          "median": 113.88,
+          "stddev": 27.15,
+          "runs": [
+            59.14,
+            113.88,
+            119.22
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 116.8
+        },
+        "underLoadCpuPct": {
+          "median": 160.7
+        },
+        "imageSizeMb": {
+          "value": 60.7
+        },
+        "efficiency": {
+          "rpsPerMb": 81.16,
+          "rpsPerCpuPct": 58.99
+        }
+      }
+    },
+    {
+      "id": "quarkus-reactive-native",
+      "label": "Quarkus · Reactive (Mutiny) · Native",
+      "stack": "quarkus",
+      "paradigm": "reactive",
+      "packaging": "native",
+      "ingestMode": "queue",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 19234.5,
+          "stddev": 792.79,
+          "runs": [
+            17623.7,
+            19368.4,
+            19234.5
+          ]
+        },
+        "latencyMs": {
+          "p50": 6.24,
+          "p95": 13.05,
+          "p99": 19.73,
+          "p999": 210.55
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 270.67,
+          "stddev": 28.05,
+          "runs": [
+            328.41,
+            267.3,
+            270.67
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 335.79
+        },
+        "warmupToStableMs": {
+          "median": 318.35
+        },
+        "idleRssMb": {
+          "median": 59.92,
+          "stddev": 32.84,
+          "runs": [
+            127.61,
+            56.12,
+            59.92
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 104.4
+        },
+        "underLoadCpuPct": {
+          "median": 164.9
+        },
+        "imageSizeMb": {
+          "value": 60.7
+        },
+        "efficiency": {
+          "rpsPerMb": 184.24,
+          "rpsPerCpuPct": 116.64
+        }
+      }
+    },
+    {
+      "id": "quarkus-imperative-native",
+      "label": "Quarkus · Imperative (blocking) · Native",
+      "stack": "quarkus",
+      "paradigm": "imperative",
+      "packaging": "native",
+      "ingestMode": "http",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 9008.3,
+          "stddev": 207.31,
+          "runs": [
+            9360.5,
+            9008.3,
+            8867.6
+          ]
+        },
+        "latencyMs": {
+          "p50": 13.33,
+          "p95": 37.66,
           "p99": 61.68,
-          "p999": 214.61
+          "p999": 218.59
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 1558.98,
-          "stddev": 0.0,
+          "median": 290.89,
+          "stddev": 105.07,
           "runs": [
-            1558.98
+            501.83,
+            268.66,
+            290.89
           ]
         },
         "timeToFirstReqMs": {
-          "median": 1718.17
+          "median": 365.9
         },
         "warmupToStableMs": {
-          "median": 1456.21
+          "median": 521.4
         },
         "idleRssMb": {
-          "median": 355.78,
-          "stddev": 0.0,
+          "median": 142.29,
+          "stddev": 34.36,
           "runs": [
-            355.78
+            73.42,
+            142.29,
+            149.74
           ]
         },
         "underLoadRssMb": {
-          "median": 491.3
+          "median": 302.4
         },
         "underLoadCpuPct": {
-          "median": 173.5
+          "median": 177.2
         },
         "imageSizeMb": {
-          "value": 170.1
+          "value": 69.6
         },
         "efficiency": {
-          "rpsPerMb": 16.62,
-          "rpsPerCpuPct": 47.07
+          "rpsPerMb": 29.79,
+          "rpsPerCpuPct": 50.84
         }
       }
     },
     {
-      "id": "quarkus-imperative-jvm",
-      "label": "Quarkus · Imperative (blocking) · JVM",
+      "id": "quarkus-imperative-native",
+      "label": "Quarkus · Imperative (blocking) · Native",
       "stack": "quarkus",
       "paradigm": "imperative",
-      "packaging": "jvm",
+      "packaging": "native",
       "ingestMode": "queue",
       "supported": true,
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 12464.9,
-          "stddev": 0.0,
+          "median": 17157.5,
+          "stddev": 1898.66,
           "runs": [
-            12464.9
+            13236.2,
+            17362.4,
+            17157.5
           ]
         },
         "latencyMs": {
-          "p50": 9.14,
-          "p95": 23.54,
-          "p99": 44.32,
-          "p999": 218.94
+          "p50": 6.21,
+          "p95": 17.71,
+          "p99": 31.48,
+          "p999": 215.46
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 1571.15,
-          "stddev": 0.0,
+          "median": 273.74,
+          "stddev": 27.88,
           "runs": [
-            1571.15
+            310.08,
+            241.84,
+            273.74
           ]
         },
         "timeToFirstReqMs": {
-          "median": 1693.27
+          "median": 335.41
         },
         "warmupToStableMs": {
-          "median": 1011.4
+          "median": 298.17
         },
         "idleRssMb": {
-          "median": 298.42,
-          "stddev": 0.0,
+          "median": 147.01,
+          "stddev": 34.77,
           "runs": [
-            298.42
+            164.31,
+            147.01,
+            83.44
           ]
         },
         "underLoadRssMb": {
-          "median": 433.1
+          "median": 259.6
         },
         "underLoadCpuPct": {
-          "median": 190.0
-        },
-        "imageSizeMb": {
-          "value": 170.1
-        },
-        "efficiency": {
-          "rpsPerMb": 28.78,
-          "rpsPerCpuPct": 65.6
-        }
-      }
-    },
-    {
-      "id": "quarkus-imperative-native",
-      "label": "Quarkus · Imperative (blocking) · Native",
-      "stack": "quarkus",
-      "paradigm": "imperative",
-      "packaging": "native",
-      "ingestMode": "http",
-      "supported": true,
-      "notes": "Re-measured at 2 CPU / 1 GB after the native response-serialization fix (@RegisterForReflection / @RegisterReflectionForBinding). Earlier native http/queue numbers were the HTTP-500 rate, masked by a 99% error threshold.",
-      "metrics": {
-        "throughputRps": {
-          "median": 8806.6,
-          "stddev": 0.0,
-          "runs": [
-            8806.6
-          ]
-        },
-        "latencyMs": {
-          "p50": 13.55,
-          "p95": 37.48,
-          "p99": 58.18,
-          "p999": 234.86
-        },
-        "errorRatePct": {
-          "median": 0
-        },
-        "startupMs": {
-          "median": 536.95,
-          "stddev": 0.0,
-          "runs": [
-            536.95
-          ]
-        },
-        "timeToFirstReqMs": {
-          "median": 607.14
-        },
-        "warmupToStableMs": {
-          "median": 616.95
-        },
-        "idleRssMb": {
-          "median": 178.89,
-          "stddev": 0.0,
-          "runs": [
-            178.89
-          ]
-        },
-        "underLoadRssMb": {
-          "median": 342.5
-        },
-        "underLoadCpuPct": {
-          "median": 179.4
+          "median": 182.6
         },
         "imageSizeMb": {
           "value": 69.6
         },
         "efficiency": {
-          "rpsPerMb": 25.71,
-          "rpsPerCpuPct": 49.09
-        }
-      }
-    },
-    {
-      "id": "quarkus-imperative-native",
-      "label": "Quarkus · Imperative (blocking) · Native",
-      "stack": "quarkus",
-      "paradigm": "imperative",
-      "packaging": "native",
-      "ingestMode": "queue",
-      "supported": true,
-      "notes": "Re-measured at 2 CPU / 1 GB after the native response-serialization fix (@RegisterForReflection / @RegisterReflectionForBinding). Earlier native http/queue numbers were the HTTP-500 rate, masked by a 99% error threshold.",
-      "metrics": {
-        "throughputRps": {
-          "median": 10970.5,
-          "stddev": 0.0,
-          "runs": [
-            10970.5
-          ]
-        },
-        "latencyMs": {
-          "p50": 9.21,
-          "p95": 27.79,
-          "p99": 202.05,
-          "p999": 245.59
-        },
-        "errorRatePct": {
-          "median": 0
-        },
-        "startupMs": {
-          "median": 325.01,
-          "stddev": 0.0,
-          "runs": [
-            325.01
-          ]
-        },
-        "timeToFirstReqMs": {
-          "median": 394.67
-        },
-        "warmupToStableMs": {
-          "median": 445.26
-        },
-        "idleRssMb": {
-          "median": 74.11,
-          "stddev": 0.0,
-          "runs": [
-            74.11
-          ]
-        },
-        "underLoadRssMb": {
-          "median": 166.2
-        },
-        "underLoadCpuPct": {
-          "median": 182.0
-        },
-        "imageSizeMb": {
-          "value": 69.6
-        },
-        "efficiency": {
-          "rpsPerMb": 66.01,
-          "rpsPerCpuPct": 60.28
+          "rpsPerMb": 66.09,
+          "rpsPerCpuPct": 93.96
         }
       }
     }

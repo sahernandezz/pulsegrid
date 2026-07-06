@@ -168,7 +168,7 @@ function EnvelopeBars({ scaling, envelope, metric }) {
 }
 
 function DataTable({ scaling, metric, envelopes, selected }) {
-  const { t } = useI18n();
+  const { t, localizedNote } = useI18n();
   const best = useMemo(() => {
     const m = {};
     for (const e of envelopes) {
@@ -210,7 +210,14 @@ function DataTable({ scaling, metric, envelopes, selected }) {
                 const sel = selected === e.label;
                 return (
                   <td key={e.label} className={`px-3 py-2.5 text-right tabular-nums ${sel ? 'bg-pulse/5' : ''} ${isBest ? 'font-semibold text-pulse' : ok ? 'text-fg' : 'text-danger'}`}>
-                    {ok ? metric.fmt(p[metric.key]) : 'OOM'}
+                    {ok ? (
+                      metric.fmt(p[metric.key])
+                    ) : (
+                      // honest per-point failure: label from i18n, recorded runner note as tooltip
+                      <span title={localizedNote({ id: v.id, ingestMode: scaling.ingestMode || 'http', notes: p?.note })}>
+                        {t('scaling.cellFail')}
+                      </span>
+                    )}
                   </td>
                 );
               })}

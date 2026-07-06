@@ -24,14 +24,11 @@ MODE="${1:-http}"
 SUFFIX=""
 [ "$MODE" = "queue" ] && SUFFIX="-queue"
 
-# http sweeps every variant (webflux-native excluded — unsupported); queue sweeps
-# only the queue-capable set (vt-native + webflux-native queue are unsupported and
-# are merged back from the baseline run by the frontend).
-if [ "$MODE" = "queue" ]; then
-  VARIANTS="spring-vt-jvm,spring-webflux-jvm,quarkus-reactive-jvm,quarkus-imperative-jvm,quarkus-reactive-native,quarkus-imperative-native"
-else
-  VARIANTS="spring-vt-jvm,spring-vt-native,spring-webflux-jvm,quarkus-reactive-jvm,quarkus-reactive-native,quarkus-imperative-jvm,quarkus-imperative-native"
-fi
+# All 8 variants qualify in both modes since the Spring native fixes
+# (R2dbcNativeHints + KafkaNativeHints + runtime queue gating) — the sweep no
+# longer excludes anyone; per-envelope failures (e.g. OOM at 512m) are still
+# recorded honestly per point.
+VARIANTS="spring-vt-jvm,spring-vt-native,spring-webflux-jvm,spring-webflux-native,quarkus-reactive-jvm,quarkus-imperative-jvm,quarkus-reactive-native,quarkus-imperative-native"
 OUTDIR="benchmark/results/scaling"
 mkdir -p "$OUTDIR"
 

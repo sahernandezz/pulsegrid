@@ -34,9 +34,9 @@ import java.util.Map;
  * queue mode (unlike Quarkus, which decides at runtime). The beans are therefore always
  * present — they are lazy (no broker connection until first use), and the actual
  * http/queue switch happens at runtime: the producer is only invoked by the controller
- * in queue mode, and the consumer container only auto-starts in queue mode (see
- * {@link io.pulsegrid.ingest.KafkaIngestConsumer}). One binary now serves both modes,
- * JVM and native alike.
+ * in queue mode, and the consumer container is started programmatically only in queue
+ * mode (see {@link io.pulsegrid.ingest.KafkaIngestConsumer} — no SpEL, which breaks on
+ * native). One binary now serves both modes, JVM and native alike.
  */
 @Configuration
 @EnableKafka

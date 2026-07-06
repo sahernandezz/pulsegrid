@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-06-04T03:50:19.457539Z",
+  "generatedAt": "2026-07-06T00:21:25.998860Z",
   "sample": false,
   "environment": {
     "cpu": "Apple M3",
     "cores": 8,
     "ramGb": 17.2,
-    "os": "macOS 26.5",
+    "os": "macOS 26.5.1",
     "java": "openjdk version 25.0.3 2026-04-21 LTS",
     "graalvm": "",
     "springBoot": "4.0.0",
@@ -28,53 +28,114 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 1939.9,
+          "median": 5843.4,
           "stddev": 0.0,
           "runs": [
-            1939.9
+            5843.4
           ]
         },
         "latencyMs": {
-          "p50": 28.08,
-          "p95": 201.82,
-          "p99": 1151.12,
-          "p999": 3107.31
+          "p50": 11.61,
+          "p95": 66.73,
+          "p99": 351.22,
+          "p999": 768.35
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 5976.41,
+          "median": 3785.48,
           "stddev": 0.0,
           "runs": [
-            5976.41
+            3785.48
           ]
         },
         "timeToFirstReqMs": {
-          "median": 7526.17
+          "median": 4693.31
         },
         "warmupToStableMs": {
-          "median": 6017.43
+          "median": 2370.74
         },
         "idleRssMb": {
-          "median": 345.93,
+          "median": 280.28,
           "stddev": 0.0,
           "runs": [
-            345.93
+            280.28
           ]
         },
         "underLoadRssMb": {
-          "median": 381.9
+          "median": 422.5
         },
         "underLoadCpuPct": {
-          "median": 98.3
+          "median": 96.9
         },
         "imageSizeMb": {
           "value": 165.4
         },
         "efficiency": {
-          "rpsPerMb": 5.08,
-          "rpsPerCpuPct": 19.73
+          "rpsPerMb": 13.83,
+          "rpsPerCpuPct": 60.3
+        }
+      }
+    },
+    {
+      "id": "spring-vt-native",
+      "label": "Spring Boot 4 · Virtual Threads · Native",
+      "stack": "spring-boot-4",
+      "paradigm": "virtual-threads",
+      "packaging": "native",
+      "ingestMode": "queue",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 7686.0,
+          "stddev": 0.0,
+          "runs": [
+            7686.0
+          ]
+        },
+        "latencyMs": {
+          "p50": 6.39,
+          "p95": 30.77,
+          "p99": 339.52,
+          "p999": 639.59
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 375.65,
+          "stddev": 0.0,
+          "runs": [
+            375.65
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 554.25
+        },
+        "warmupToStableMs": {
+          "median": 441.75
+        },
+        "idleRssMb": {
+          "median": 98.03,
+          "stddev": 0.0,
+          "runs": [
+            98.03
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 169.0
+        },
+        "underLoadCpuPct": {
+          "median": 95.8
+        },
+        "imageSizeMb": {
+          "value": 85.0
+        },
+        "efficiency": {
+          "rpsPerMb": 45.48,
+          "rpsPerCpuPct": 80.23
         }
       }
     },
@@ -89,53 +150,114 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 2178.4,
+          "median": 4845.1,
           "stddev": 0.0,
           "runs": [
-            2178.4
+            4845.1
           ]
         },
         "latencyMs": {
-          "p50": 57.4,
-          "p95": 130.29,
-          "p99": 212.3,
-          "p999": 1823.33
+          "p50": 24.9,
+          "p95": 51.87,
+          "p99": 83.62,
+          "p999": 1272.38
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 6840.97,
+          "median": 4398.01,
           "stddev": 0.0,
           "runs": [
-            6840.97
+            4398.01
           ]
         },
         "timeToFirstReqMs": {
-          "median": 7289.76
+          "median": 4727.4
         },
         "warmupToStableMs": {
-          "median": 4532.72
+          "median": 2086.01
         },
         "idleRssMb": {
-          "median": 256.48,
+          "median": 237.29,
           "stddev": 0.0,
           "runs": [
-            256.48
+            237.29
           ]
         },
         "underLoadRssMb": {
-          "median": 320.2
+          "median": 370.6
         },
         "underLoadCpuPct": {
-          "median": 97.8
+          "median": 98.0
         },
         "imageSizeMb": {
-          "value": 188.8
+          "value": 188.7
         },
         "efficiency": {
-          "rpsPerMb": 6.8,
-          "rpsPerCpuPct": 22.27
+          "rpsPerMb": 13.07,
+          "rpsPerCpuPct": 49.44
+        }
+      }
+    },
+    {
+      "id": "spring-webflux-native",
+      "label": "Spring Boot 4 · WebFlux · Native",
+      "stack": "spring-boot-4",
+      "paradigm": "webflux",
+      "packaging": "native",
+      "ingestMode": "queue",
+      "supported": true,
+      "notes": "",
+      "metrics": {
+        "throughputRps": {
+          "median": 10774.8,
+          "stddev": 0.0,
+          "runs": [
+            10774.8
+          ]
+        },
+        "latencyMs": {
+          "p50": 12.47,
+          "p95": 23.62,
+          "p99": 34.99,
+          "p999": 214.67
+        },
+        "errorRatePct": {
+          "median": 0
+        },
+        "startupMs": {
+          "median": 385.85,
+          "stddev": 0.0,
+          "runs": [
+            385.85
+          ]
+        },
+        "timeToFirstReqMs": {
+          "median": 463.1
+        },
+        "warmupToStableMs": {
+          "median": 736.82
+        },
+        "idleRssMb": {
+          "median": 236.66,
+          "stddev": 0.0,
+          "runs": [
+            236.66
+          ]
+        },
+        "underLoadRssMb": {
+          "median": 327.7
+        },
+        "underLoadCpuPct": {
+          "median": 96.1
+        },
+        "imageSizeMb": {
+          "value": 98.1
+        },
+        "efficiency": {
+          "rpsPerMb": 32.88,
+          "rpsPerCpuPct": 112.12
         }
       }
     },
@@ -150,53 +272,53 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 6634.2,
+          "median": 12182.9,
           "stddev": 0.0,
           "runs": [
-            6634.2
+            12182.9
           ]
         },
         "latencyMs": {
-          "p50": 19.47,
-          "p95": 42.37,
-          "p99": 84.95,
-          "p999": 224.08
+          "p50": 10.21,
+          "p95": 22.48,
+          "p99": 35.84,
+          "p999": 213.92
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 2916.32,
+          "median": 1744.35,
           "stddev": 0.0,
           "runs": [
-            2916.32
+            1744.35
           ]
         },
         "timeToFirstReqMs": {
-          "median": 3256.73
+          "median": 1940.5
         },
         "warmupToStableMs": {
-          "median": 3537.16
+          "median": 1603.65
         },
         "idleRssMb": {
-          "median": 268.65,
+          "median": 274.83,
           "stddev": 0.0,
           "runs": [
-            268.65
+            274.83
           ]
         },
         "underLoadRssMb": {
-          "median": 283.6
+          "median": 300.7
         },
         "underLoadCpuPct": {
-          "median": 90.4
+          "median": 90.2
         },
         "imageSizeMb": {
-          "value": 150.8
+          "value": 150.7
         },
         "efficiency": {
-          "rpsPerMb": 23.39,
-          "rpsPerCpuPct": 73.39
+          "rpsPerMb": 40.52,
+          "rpsPerCpuPct": 135.07
         }
       }
     },
@@ -211,53 +333,53 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 9016.6,
+          "median": 14757.8,
           "stddev": 0.0,
           "runs": [
-            9016.6
+            14757.8
           ]
         },
         "latencyMs": {
-          "p50": 15.24,
-          "p95": 26.54,
-          "p99": 37.46,
-          "p999": 217.15
+          "p50": 9.19,
+          "p95": 16.12,
+          "p99": 21.22,
+          "p999": 207.89
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 508.79,
+          "median": 364.56,
           "stddev": 0.0,
           "runs": [
-            508.79
+            364.56
           ]
         },
         "timeToFirstReqMs": {
-          "median": 581.6
+          "median": 437.43
         },
         "warmupToStableMs": {
-          "median": 746.82
+          "median": 450.42
         },
         "idleRssMb": {
-          "median": 154.66,
+          "median": 151.41,
           "stddev": 0.0,
           "runs": [
-            154.66
+            151.41
           ]
         },
         "underLoadRssMb": {
-          "median": 153.0
+          "median": 142.4
         },
         "underLoadCpuPct": {
-          "median": 95.7
+          "median": 97.0
         },
         "imageSizeMb": {
-          "value": 60.6
+          "value": 60.7
         },
         "efficiency": {
-          "rpsPerMb": 58.93,
-          "rpsPerCpuPct": 94.22
+          "rpsPerMb": 103.64,
+          "rpsPerCpuPct": 152.14
         }
       }
     },
@@ -272,53 +394,53 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 2672.6,
+          "median": 5446.2,
           "stddev": 0.0,
           "runs": [
-            2672.6
+            5446.2
           ]
         },
         "latencyMs": {
-          "p50": 50.36,
-          "p95": 96.42,
-          "p99": 135.91,
-          "p999": 1052.23
+          "p50": 25.21,
+          "p95": 48.8,
+          "p99": 70.95,
+          "p999": 190.37
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 3803.39,
+          "median": 2503.73,
           "stddev": 0.0,
           "runs": [
-            3803.39
+            2503.73
           ]
         },
         "timeToFirstReqMs": {
-          "median": 4058.56
+          "median": 2688.78
         },
         "warmupToStableMs": {
-          "median": 2933.45
+          "median": 1806.99
         },
         "idleRssMb": {
-          "median": 369.94,
+          "median": 367.84,
           "stddev": 0.0,
           "runs": [
-            369.94
+            367.84
           ]
         },
         "underLoadRssMb": {
-          "median": 463.5
+          "median": 486.6
         },
         "underLoadCpuPct": {
-          "median": 98.4
+          "median": 97.4
         },
         "imageSizeMb": {
-          "value": 170.1
+          "value": 170.0
         },
         "efficiency": {
-          "rpsPerMb": 5.77,
-          "rpsPerCpuPct": 27.16
+          "rpsPerMb": 11.19,
+          "rpsPerCpuPct": 55.92
         }
       }
     },
@@ -333,53 +455,53 @@
       "notes": "",
       "metrics": {
         "throughputRps": {
-          "median": 5112.4,
+          "median": 7479.5,
           "stddev": 0.0,
           "runs": [
-            5112.4
+            7479.5
           ]
         },
         "latencyMs": {
-          "p50": 26.37,
-          "p95": 52.3,
-          "p99": 72.31,
-          "p999": 231.53
+          "p50": 17.24,
+          "p95": 37.21,
+          "p99": 60.25,
+          "p999": 223.01
         },
         "errorRatePct": {
           "median": 0
         },
         "startupMs": {
-          "median": 591.73,
+          "median": 338.29,
           "stddev": 0.0,
           "runs": [
-            591.73
+            338.29
           ]
         },
         "timeToFirstReqMs": {
-          "median": 661.17
+          "median": 401.85
         },
         "warmupToStableMs": {
-          "median": 749.78
+          "median": 439.08
         },
         "idleRssMb": {
-          "median": 187.38,
+          "median": 192.52,
           "stddev": 0.0,
           "runs": [
-            187.38
+            192.52
           ]
         },
         "underLoadRssMb": {
-          "median": 307.4
+          "median": 303.8
         },
         "underLoadCpuPct": {
-          "median": 95.0
+          "median": 95.6
         },
         "imageSizeMb": {
           "value": 69.6
         },
         "efficiency": {
-          "rpsPerMb": 16.63,
-          "rpsPerCpuPct": 53.81
+          "rpsPerMb": 24.62,
+          "rpsPerCpuPct": 78.24
         }
       }
     }

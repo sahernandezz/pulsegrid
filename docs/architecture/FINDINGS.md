@@ -4,6 +4,12 @@ Beyond the headline matrix, a set of controlled experiments (one variable at a t
 identical limits, Apple M3, 2 CPU / 1 GB) produced findings that **changed the
 conclusions**. All numbers below are real measurements, reproducible with the runner.
 
+> **Note (2026-07-05):** the headline matrix was re-measured end-to-end after the Spring
+> native fixes — **all 16 profiles are now supported** (see `consolidated-results.json`
+> and [RISKS.md](RISKS.md) R1/R1b for the three native traps that were closed). The
+> experiments below predate that re-run; their *comparative* conclusions (GC choice,
+> backpressure behaviour, VT under-measurement) still hold as documented experiments.
+
 ---
 
 ## 1. Garbage collector: G1 vs Generational ZGC (Java 25)

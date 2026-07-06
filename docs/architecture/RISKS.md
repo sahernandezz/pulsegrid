@@ -30,14 +30,15 @@ surfaced, only one fatal:
    ([`R2dbcNativeHints`](../../backends/spring/src/main/java-webflux/io/pulsegrid/config/R2dbcNativeHints.java))
    registers reflection for the bound JDK types (`UUID`, `OffsetDateTime`, `Instant`,
    numerics, `String`) and the `r2dbc-postgresql` scalar codec classes, closing the
-   bind/encode surface. *Status: implemented and JVM-verified; the `supported` flag stays
-   `false` until the native benchmark is re-run on a GraalVM host — we do not flip it without
-   a real measurement.*
+   bind/encode surface.
 
-So the honest finding is narrower and more useful than "WebFlux native is broken": *it builds
-and boots; the remaining gap was native R2DBC reflection hints, now registered.* We never
-fabricate the data — the flag flips only when a re-run measures success. (Full analysis in
-[FINDINGS.md](FINDINGS.md).)
+**Status: RESOLVED and measured (2026-07-06 re-run, 150 VUs).** `spring-webflux-native` now
+passes the full benchmark with **0% errors** in both modes (~8.3k req/s http, ~12.8k queue at
+2 CPU / 1 GB) and joins the scaling sweep — where it notably **survives the 1 CPU / 512 MB
+envelope where its own JVM twin fails ingestion** (~88% errors under memory pressure;
+native's smaller footprint is the difference). The honest finding
+evolved from "WebFlux native is broken" to *"it needed R2DBC scalar bind/encode hints the
+published metadata lacks."* (Full analysis in [FINDINGS.md](FINDINGS.md).)
 
 ## R1b — Spring native queue mode (single binary, both ingest modes)
 
@@ -51,14 +52,33 @@ one binary.
 broker connection until used), and the http/queue decision is deferred to **runtime**:
 
 - the producer is only invoked by the controller in queue mode,
-- the VT consumer's `@KafkaListener` gets `autoStartup` from a SpEL read of
-  `pulsegrid.ingest-mode` (container starts only in queue mode),
+- the VT consumer's listener is declared `autoStartup = "false"` and started
+  programmatically from the `KafkaListenerEndpointRegistry` when `INGEST_MODE=queue`,
 - the WebFlux consumer subscribes the receiver only in queue mode (mirrors how Quarkus gates
   its consumer on `StartupEvent`).
 
-One binary now serves both modes, JVM and native alike, with no broker contact in http mode.
-*Status: implemented and JVM-verified; `supported` for `spring-*-native` queue rows flips only
-after a native re-run.*
+Getting there surfaced **two more native traps**, both fixed and worth knowing:
+
+1. **SpEL dies on native.** The first runtime gate used a SpEL `autoStartup` expression
+   (`#{'${pulsegrid.ingest-mode}'.equalsIgnoreCase('queue')}`). SpEL invokes
+   `String.equalsIgnoreCase` **reflectively**, which the native image does not register →
+   `MissingReflectionRegistrationError` at bean creation, killing the context in *both*
+   modes. Replaced with the registry-based programmatic start (no SpEL anywhere).
+2. **kafka-clients 4.x config defaults are `Class.forName` landmines.**
+   `ProducerConfig`/`ConsumerConfig` static initializers define OAuth defaults as
+   class-name strings (`sasl.oauthbearer.jwt.validator.class` →
+   `DefaultJwtValidator`) and resolve them with `Class.forName` — even on PLAINTEXT.
+   On native the classes were unreachable → `ClassNotFoundException` inside a static
+   initializer → 100% ingestion errors (deceptively, `/health` still flickered 200 because
+   Tomcat is up before the runner crashes). Fixed by
+   [`KafkaNativeHints`](../../backends/spring/src/main/java/io/pulsegrid/config/KafkaNativeHints.java)
+   registering the reflective surface of the client (OAuth defaults, serializers, partition
+   assignors, `JmxReporter`) for **both** Spring variants.
+
+**Status: RESOLVED and measured (2026-07-06 re-run, 150 VUs).** One binary serves both modes
+on JVM and native: `spring-vt-native` queue ~15.2k req/s · 0% errors; `spring-webflux-native`
+queue ~12.8k req/s · 0% errors (2 CPU / 1 GB). **All 16 profiles in the matrix are now
+supported.**
 
 ## R2 — Native builds in general
 
